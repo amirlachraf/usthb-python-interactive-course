@@ -2,7 +2,9 @@
 
 Standalone 2026–2027 teaching edition for the University of Science and Technology Houari Boumediene (USTHB), prepared under the academic responsibility of Dr. Abdelbasset Lachraf.
 
-[Open the interactive course](https://amirlachraf.github.io/usthb-python-interactive-course/).
+[English course](https://amirlachraf.github.io/usthb-python-interactive-course/?lang=en) · [Cours en français](https://amirlachraf.github.io/usthb-python-interactive-course/?lang=fr) · [الدروس بالعربية](https://amirlachraf.github.io/usthb-python-interactive-course/?lang=ar).
+
+The language selector preserves the same lesson identifier, editor drafts and study progress on the same device. The French and Arabic versions translate the explanations, exercises and interface; the Python examples, variable names, inputs and computing results remain identical. Arabic supports right-to-left reading, with code kept left-to-right. Phone layouts use vertical reading and a full-width coding workspace.
 
 This repository contains the public teaching page only. It does not include student accounts, grades, or exam submissions. Cloudflare Web Analytics measures aggregate page use, not student attendance.
 
