@@ -1,15 +1,17 @@
-# Programming in Python for Mechanical Engineers
+# MécaLab Python — Programming for mechanical engineers
 
-Standalone 2026–2027 teaching edition for the University of Science and Technology Houari Boumediene (USTHB), prepared under the academic responsibility of Dr. Abdelbasset Lachraf.
+Interactive teaching edition · 2026 · Dr. Abdelbasset Lachraf.
 
-[English course](https://amirlachraf.github.io/usthb-python-interactive-course/?lang=en) · [Cours en français](https://amirlachraf.github.io/usthb-python-interactive-course/?lang=fr) · [الدروس بالعربية](https://amirlachraf.github.io/usthb-python-interactive-course/?lang=ar).
+[Open the course](https://amirlachraf.github.io/usthb-python-interactive-course/) in English, French or Arabic using the language selector.
 
-The language selector preserves the same lesson identifier, editor drafts and study progress on the same device. The French and Arabic versions translate the explanations, exercises and interface; the Python examples, variable names, inputs and computing results remain identical. Arabic supports right-to-left reading, with code kept left-to-right. Phone layouts use vertical reading and a full-width coding workspace.
+## Features
+- Eleven chapters, 530 learning units, 149 runnable worked examples.
+- 58 exercises, six practical sessions, four projects and 98 reference solutions.
+- 24 standalone and eight embedded interactive simulations, 33 formative questions.
+- 81 glossary concepts and 14 syntax patterns, localized explanations and recorded audio.
+- Browser-local drafts, notes, bookmarks and study progress. No student grade records or accounts are hosted in this repository. The Python runtime loads on demand.
 
-This repository contains the public teaching page only. It does not include student accounts, grades, or exam submissions. Cloudflare Web Analytics measures aggregate page use, not student attendance.
+## Copyright and attribution
+© 2026 Dr. Abdelbasset Lachraf. All rights reserved for original instructional material, to the extent of applicable rights. Third-party software and materials retain their respective licenses and rights; sources are acknowledged in the course references. Browser-based copy/print deterrents do not prevent all copying.
 
-## Attribution and rights
-
-Original teaching contributions: © 2026 Abdelbasset Lachraf, to the extent he holds the applicable rights. No additional open-source license is granted for those contributions. Third-party software and assets retain their respective rights and licenses. The course lists external references.
-
-[Prior release provenance](https://github.com/amirlachraf/usthb-python/blob/fdb2e1e42e877cd6d9d9df27144b2ce02d24a284/docs/interactive-course/PROVENANCE.md). This record documents the teaching edition; it is not a determination of legal ownership or institutional endorsement.
+The site uses aggregate, anonymous Cloudflare Web Analytics; no names or student grades are collected by this analytics feature.

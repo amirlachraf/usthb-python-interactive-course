@@ -1,0 +1,23 @@
+/* Pedagogical completion gate — local self-assessment; no personal data or server-side claim. */
+(function(){
+ const labels={
+  en:{title:'Complete your attempt first',intro:'Check each step once you have actually completed it. Then compare your work with one reference solution.',steps:['Read the task and identify its inputs and expected result.','Write your own solution or carry out the requested operation.','Test your result or verify it independently.'],project:['Analyse the specification and design the program.','Implement the main functionality yourself.','Test normal, boundary and invalid cases.','Review the output, persistence (if applicable) and explanation.'],submission:['Complete practical step 1.','Complete practical step 2.','Complete practical step 3.','Complete practical step 4.','Test your complete practical work and document the results.'],locked:'Reference solution locked until all steps are checked.',ready:'All steps checked. You may reveal and compare the reference.',count:'steps completed'},
+  fr:{title:'Terminez votre tentative',intro:'Cochez chaque étape après l’avoir réellement accomplie. Comparez ensuite votre travail à une solution de référence.',steps:['Lire l’énoncé et identifier les données et le résultat attendu.','Écrire votre propre solution ou effectuer la manipulation demandée.','Tester le résultat ou le vérifier indépendamment.'],project:['Analyser le cahier des charges et concevoir le programme.','Implémenter vous-même les fonctions principales.','Tester les cas normaux, limites et invalides.','Vérifier les résultats, la persistance (le cas échéant) et l’explication.'],submission:['Terminer l’étape 1 du TP.','Terminer l’étape 2 du TP.','Terminer l’étape 3 du TP.','Terminer l’étape 4 du TP.','Tester le TP complet et documenter les résultats.'],locked:'Le corrigé reste masqué tant que toutes les étapes ne sont pas cochées.',ready:'Toutes les étapes sont cochées. Vous pouvez afficher et comparer le corrigé.',count:'étapes terminées'},
+  ar:{title:'أكمل محاولتك أولًا',intro:'ضع علامة على كل خطوة بعد تنفيذها بالفعل، ثم قارن عملك بالحل المرجعي.',steps:['اقرأ نص المسألة وحدد المعطيات والنتيجة المطلوبة.','اكتب حلك الخاص أو نفّذ العملية المطلوبة.','اختبر نتيجتك أو تحقّق منها بطريقة مستقلة.'],project:['حلّل المواصفات وصمّم البرنامج.','نفّذ الوظائف الأساسية بنفسك.','اختبر الحالات العادية والحدية وغير الصالحة.','راجع النتائج وحفظ البيانات عند الحاجة وفسّر الحل.'],submission:['أكمل الخطوة الأولى من العمل التطبيقي.','أكمل الخطوة الثانية من العمل التطبيقي.','أكمل الخطوة الثالثة من العمل التطبيقي.','أكمل الخطوة الرابعة من العمل التطبيقي.','اختبر العمل التطبيقي كاملًا ووثّق النتائج.'],locked:'يبقى الحل مخفيًا إلى أن تؤكد إتمام جميع الخطوات.',ready:'اكتملت قائمة الخطوات. يمكنك إظهار الحل المرجعي ومقارنته.',count:'خطوات مكتملة'}
+ };
+ const store='mecalab-python-solution-completion-v1';
+ function read(){try{let v=JSON.parse(localStorage.getItem(store)||'{}');return v&&typeof v==='object'?v:{}}catch{return {}}}
+ function save(id,value){try{let v=read();v[id]=value;localStorage.setItem(store,JSON.stringify(v))}catch{}}
+ function el(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e}
+ function mount(root,slide,lang){
+  const solution=root.querySelector('details.reference-solution');if(!solution)return;
+  const t=labels[lang]||labels.en; const isProject=slide.section.startsWith('projects');const isSubmission=/^lab-[1-6](?:-(482|488|494|500|506|512))?$/.test(slide.id);
+  const steps=isSubmission?t.submission:isProject?t.project:t.steps;const key=slide.id;let stored=read()[key];let selected=Array.from({length:steps.length},(_,i)=>Array.isArray(stored)&&stored[i]===true);
+  let gate=el('section','solution-gate');gate.append(el('h3','',t.title),el('p','',t.intro));let list=el('div','gate-steps');let controls=[];
+  steps.forEach((step,i)=>{let l=el('label','gate-step'),c=el('input');c.type='checkbox';c.checked=selected[i];controls.push(c);l.append(c,el('span','',step));list.append(l);c.onchange=()=>{selected[i]=c.checked;save(key,selected);update()}});
+  let meter=el('div','gate-meter'),progress=el('progress');progress.max=steps.length;progress.setAttribute('aria-label',t.count);let count=el('b');meter.append(progress,count);let status=el('p');status.setAttribute('role','status');gate.append(list,meter,status);solution.before(gate);
+  function update(){const n=selected.filter(Boolean).length;progress.value=n;count.textContent=n+' / '+steps.length;let ready=n===steps.length;solution.hidden=!ready;if(!ready)solution.open=false;status.textContent=ready?t.ready:t.locked;}
+  update();
+ }
+ window.PythonSolutionGate={mount};
+})();

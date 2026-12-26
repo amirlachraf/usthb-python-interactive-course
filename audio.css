@@ -1,0 +1,20 @@
+/* Scoped controls, inheriting the course site's light/dark palette. */
+.audio-toolbar{font-size:clamp(.78rem,1vw,.94rem);min-width:0;direction:inherit;position:relative}
+.audio-toolbar .audio-toggle{display:inline-flex;align-items:center;gap:.35rem;line-height:1.35;border:1px solid var(--line,#7892a7);color:var(--ink,#233849);max-width:100%;white-space:normal;text-align:start}
+.audio-toolbar .audio-toggle:hover,.audio-toolbar .audio-toggle:focus-visible{border-color:var(--teal,#147c73)}
+.audio-toolbar .audio-panel{box-sizing:border-box;display:grid;gap:.55rem;padding:.7rem;margin-top:.45rem;border-radius:.75rem;border:1px solid var(--line,#7892a7);background:var(--panel,var(--surface,var(--card,#202e3d)));color:var(--ink,#edf5fd)}
+.audio-toolbar .audio-panel[hidden]{display:none!important}
+.audio-toolbar .audio-buttons{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.audio-toolbar .audio-buttons button{min-height:35px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.audio-toolbar .audio-settings{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}
+.audio-toolbar .audio-settings label{display:flex;align-items:center;gap:.35rem;min-width:0;max-width:100%;flex-wrap:wrap;color:var(--muted,#617d92)}
+.audio-toolbar .audio-settings select{font-size:.85em;min-height:32px;padding:.3rem;max-width:100%;width:auto;min-width:0}
+.audio-toolbar .audio-settings label:nth-child(2){flex:1 1 170px}
+.audio-toolbar .audio-settings label:nth-child(2) select{flex:1;max-width:100%}
+.audio-toolbar .audio-progress{display:flex;align-items:center;gap:.5rem}
+.audio-toolbar progress{flex:1;min-width:30px;height:.55rem;accent-color:var(--teal,#147c73)}
+.audio-toolbar .audio-percent{direction:ltr;min-width:3em;color:var(--muted,#617d92);font-variant-numeric:tabular-nums}
+.audio-toolbar .audio-status,.audio-toolbar .audio-note{font-size:.85em;margin:0;line-height:1.4}
+.audio-toolbar .audio-status{color:var(--ink,#edf5fd)}
+.audio-toolbar .audio-note{color:var(--muted,#617d92)}
+@media(max-width:520px){.audio-toolbar .audio-buttons button{flex:1 1 auto;min-height:42px}.audio-toolbar .audio-settings{display:grid;grid-template-columns:1fr}.audio-toolbar .audio-settings label:nth-child(2) select{width:100%}}
